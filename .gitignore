@@ -1,0 +1,14 @@
+# Kept local (see project notes)
+CLAUDE.md
+data/raw/
+runs/
+dist/
+# per-domain scan tables: publish aggregates only
+results/scan_*_flat.csv
+results/analysis/*per_domain*
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
