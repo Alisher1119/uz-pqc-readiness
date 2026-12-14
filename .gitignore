@@ -12,3 +12,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
+
+# raw model answers for sector labels (kept local)
+data/lists/sector_llm_cache.jsonl

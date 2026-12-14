@@ -1,0 +1,14 @@
+sector,model,source,All
+bank,3,39,42
+ecommerce_retail,18,0,18
+government,21,14,35
+health,15,0,15
+media_news,24,0,24
+ngo_other,2,0,2
+other_business,64,0,64
+payments_fintech,8,4,12
+school_edtech,16,0,16
+telecom_isp_hosting,35,5,40
+unclear,380,0,380
+university,97,27,124
+All,683,89,772

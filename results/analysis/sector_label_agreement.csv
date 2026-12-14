@@ -1,0 +1,5 @@
+labels,n_truth,agree,agree_pct,lo,hi,bank,government,payments_fintech,telecom_isp_hosting,university,agree_pct_high_medium,n_high_medium
+consensus_v2,89,72,80.9,71.5,87.7,36/39,11/14,3/4,5/5,17/27,96.0,75
+gemma3-27b_v2,89,75,84.3,75.3,90.4,36/39,12/14,3/4,5/5,19/27,90.4,83
+qwen3-14b_v1,89,58,65.2,54.8,74.3,36/39,11/14,3/4,5/5,3/27,70.7,82
+qwen3-14b_v2,89,75,84.3,75.3,90.4,37/39,11/14,3/4,5/5,19/27,90.4,83

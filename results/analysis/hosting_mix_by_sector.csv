@@ -1,0 +1,14 @@
+sector,Cloudflare,Uzbek,foreign,All
+bank,7,30,4,41
+ecommerce_retail,3,8,5,16
+government,1,30,1,32
+health,3,8,3,14
+media_news,6,12,5,23
+ngo_other,0,1,1,2
+other_business,10,28,23,61
+payments_fintech,0,8,3,11
+school_edtech,4,6,5,15
+telecom_isp_hosting,2,26,4,32
+unclear,69,206,70,345
+university,6,97,14,117
+All,111,460,138,709
