@@ -1,0 +1,23 @@
+scope,k,provider,added,coverage_pct
+Uzbek ASNs,0,(none),0,39.9
+Uzbek ASNs,1,UZ provider A,96,53.5
+Uzbek ASNs,2,UZ provider B,35,58.4
+Uzbek ASNs,3,UZ provider E,21,61.4
+Uzbek ASNs,4,UZ provider C,20,64.2
+Uzbek ASNs,5,UZ provider D,19,66.9
+Uzbek ASNs,6,UZ provider F,18,69.4
+Uzbek ASNs,7,UZ provider H,17,71.8
+Uzbek ASNs,8,UZ provider G,15,73.9
+Uzbek ASNs,9,UZ provider I,9,75.2
+Uzbek ASNs,10,UZ provider M,8,76.3
+all non-Cloudflare ASNs,0,(none),0,39.9
+all non-Cloudflare ASNs,1,UZ provider A,96,53.5
+all non-Cloudflare ASNs,2,UZ provider B,35,58.4
+all non-Cloudflare ASNs,3,UZ provider E,21,61.4
+all non-Cloudflare ASNs,4,UZ provider C,20,64.2
+all non-Cloudflare ASNs,5,DE provider A,19,66.9
+all non-Cloudflare ASNs,6,UZ provider D,19,69.5
+all non-Cloudflare ASNs,7,UZ provider F,18,72.1
+all non-Cloudflare ASNs,8,UZ provider H,17,74.5
+all non-Cloudflare ASNs,9,UZ provider G,15,76.6
+all non-Cloudflare ASNs,10,UZ provider I,9,77.9

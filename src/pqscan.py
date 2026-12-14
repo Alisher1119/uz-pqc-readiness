@@ -144,30 +144,34 @@ def _parse_server_hello(body: bytes) -> dict:
     return res
 
 
+def _hello_exchange(s: socket.socket, host: str, groups: list[int], shares: list[int], t0: float) -> dict:
+    s.sendall(client_hello(host, groups, shares))
+    hs = b""
+    while True:
+        hdr = _recv_exact(s, 5)
+        ctype, _, rlen = struct.unpack("!BHH", hdr)
+        rec = _recv_exact(s, rlen)
+        if ctype == 0x15:
+            return {"kind": f"alert:{ALERTS.get(rec[1], rec[1])}", "ms": _ms(t0)}
+        if ctype != 0x16:
+            return {"kind": f"unexpected_record:{ctype}", "ms": _ms(t0)}
+        hs += rec
+        if len(hs) >= 4:
+            mlen = int.from_bytes(hs[1:4], "big")
+            if len(hs) >= 4 + mlen:
+                if hs[0] != 2:
+                    return {"kind": f"unexpected_handshake:{hs[0]}", "ms": _ms(t0)}
+                out = _parse_server_hello(hs[4:4 + mlen])
+                out["ms"] = _ms(t0)
+                return out
+
+
 def probe_groups(host: str, groups: list[int], shares: list[int], port: int = 443, ip: str | None = None) -> dict:
     """Send one ClientHello, return the server's first answer. Never completes the handshake."""
     t0 = time.perf_counter()
     try:
         with socket.create_connection((ip or host, port), timeout=TIMEOUT) as s:
-            s.sendall(client_hello(host, groups, shares))
-            hs = b""
-            while True:
-                hdr = _recv_exact(s, 5)
-                ctype, _, rlen = struct.unpack("!BHH", hdr)
-                rec = _recv_exact(s, rlen)
-                if ctype == 0x15:
-                    return {"kind": f"alert:{ALERTS.get(rec[1], rec[1])}", "ms": _ms(t0)}
-                if ctype != 0x16:
-                    return {"kind": f"unexpected_record:{ctype}", "ms": _ms(t0)}
-                hs += rec
-                if len(hs) >= 4:
-                    mlen = int.from_bytes(hs[1:4], "big")
-                    if len(hs) >= 4 + mlen:
-                        if hs[0] != 2:
-                            return {"kind": f"unexpected_handshake:{hs[0]}", "ms": _ms(t0)}
-                        out = _parse_server_hello(hs[4:4 + mlen])
-                        out["ms"] = _ms(t0)
-                        return out
+            return _hello_exchange(s, host, groups, shares, t0)
     except socket.timeout:
         return {"kind": "timeout", "ms": _ms(t0)}
     except (ConnectionError, OSError) as e:
@@ -406,5 +410,72 @@ def classify(rec: dict) -> str:
     if p["classic"].get("version") == "TLSv1.3":
         return "tls13_classical"
     if p["classic"].get("kind") == "server_hello":
+        return "tls12_or_older"
+    return "tls_error"
+
+# ---------------------------------------------------------------- SMTP (mail servers, port 25)
+
+
+def _smtp_line(f) -> tuple[int, list[str]]:
+    lines = []
+    while True:
+        l = f.readline(2048).decode("latin-1", "replace").rstrip("\r\n")
+        if not l:
+            raise ConnectionError("closed")
+        lines.append(l)
+        if len(l) < 4 or l[3] != "-":
+            return int(l[:3]), lines
+
+
+def smtp_probe(mx: str, port: int = 25) -> dict:
+    """Connect to a mail server, EHLO, STARTTLS, then send our ClientHello offering X25519MLKEM768 first.
+    Reads only the server's first TLS reply; sends no mail. One connection per probe."""
+    out: dict = {"mx": mx}
+    for name in ("pq_pref", "mlkem_only"):
+        t0 = time.perf_counter()
+        try:
+            with socket.create_connection((mx, port), timeout=TIMEOUT) as s:
+                s.settimeout(TIMEOUT)
+                f = s.makefile("rb")
+                code, lines = _smtp_line(f)
+                out["banner"] = lines[0][:100]
+                if code != 220:
+                    out[name] = {"kind": f"smtp_{code}"}
+                    continue
+                s.sendall(b"EHLO pq-readiness-study.invalid\r\n")
+                code, lines = _smtp_line(f)
+                exts = [l[4:].upper() for l in lines]
+                out["starttls_offered"] = any(e.startswith("STARTTLS") for e in exts)
+                if not out["starttls_offered"]:
+                    out[name] = {"kind": "no_starttls"}
+                    s.sendall(b"QUIT\r\n")
+                    break
+                s.sendall(b"STARTTLS\r\n")
+                code, _ = _smtp_line(f)
+                if code != 220:
+                    out[name] = {"kind": f"starttls_{code}"}
+                    continue
+                out[name] = _hello_exchange(s, mx, *PROBES[name], t0)
+        except socket.timeout:
+            out[name] = {"kind": "timeout"}
+        except (ConnectionError, OSError, ValueError) as e:
+            out[name] = {"kind": f"conn_error:{type(e).__name__}"}
+        if out[name]["kind"].startswith(("timeout", "conn_error")):
+            break  # port 25 blocked or host down: do not retry
+    return out
+
+
+def classify_mail(m: dict) -> str:
+    p = m.get("pq_pref", {})
+    k = p.get("kind", "")
+    if k.startswith(("timeout", "conn_error")):
+        return "unreachable"
+    if k == "no_starttls":
+        return "no_starttls"
+    if p.get("pq") or m.get("mlkem_only", {}).get("kind") == "server_hello":
+        return "pq_hybrid"
+    if p.get("version") == "TLSv1.3":
+        return "tls13_classical"
+    if k == "server_hello":
         return "tls12_or_older"
     return "tls_error"

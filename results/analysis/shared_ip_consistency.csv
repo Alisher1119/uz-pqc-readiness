@@ -1,0 +1,5 @@
+hosting,shared_ips,domains_on_shared_ips,ips_all_same_answer,pct,lo,hi
+Cloudflare,1,40,0,0.0,0.0,79.3
+Uzbek,49,141,49,100.0,92.7,100.0
+foreign,17,35,17,100.0,81.6,100.0
+All,67,216,66,98.5,92.0,99.7
