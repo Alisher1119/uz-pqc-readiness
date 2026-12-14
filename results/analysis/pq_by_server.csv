@@ -1,7 +1,7 @@
 server_family,n,pq_k,pq_pct
-apache,37,8,21.6
+apache,37,3,8.1
 cloudflare,106,88,83.0
-nginx,429,119,27.7
-none,69,29,42.0
+nginx,429,79,18.4
+none,69,26,37.7
 openresty,15,7,46.7
-other,53,32,60.4
+other,53,24,45.3

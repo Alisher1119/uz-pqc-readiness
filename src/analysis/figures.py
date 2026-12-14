@@ -129,8 +129,9 @@ def fig3_leverage():
                 textcoords="offset points", fontsize=8.5, color=INK, ha="right")
     ax.set_xticks(t.k)
     ax.set_xlim(-0.3, t.k.max() + 0.3)
-    ax.set_ylim(30, 85)
-    ax.set_yticks(range(30, 86, 10))
+    lo = int(first.coverage_pct // 10 * 10) - 10  # room for the "Today" label under the first point
+    ax.set_ylim(lo, 85)
+    ax.set_yticks(range(lo, 86, 10))
     ax.grid(axis="y")
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
@@ -145,6 +146,7 @@ def fig3_leverage():
 
 def fig4_logit():
     t = pd.read_csv(IN / "logit_pq.csv")
+    r2_sector = t[t.model == "sector_only"].pseudo_r2.iloc[0]
     t = t[(t.model == "sector_hosting") & (t.term != "Intercept")].copy()
     t["group"] = np.where(t.term.str.startswith("C(hosting"),"Hosting (vs Uzbek networks)", "Sector (vs other or unclear)")
     t["name"] = t.term.str.extract(r"\[T\.(.+)\]")[0].map(lambda s: HOSTING_LABEL.get(s) or SECTOR_LABEL.get(s, s))
@@ -170,9 +172,10 @@ def fig4_logit():
     ax.scatter(r.odds_ratio[~sig], ypos[~sig.values], s=34, facecolor=SURFACE, edgecolor=SERIES, linewidth=1.5,
                zorder=3, label="not significant")
     ax.set_xscale("log")
-    ax.set_xticks([0.25, 0.5, 1, 2, 4, 8, 16, 32], ["0.25", "0.5", "1", "2", "4", "8", "16", "32"])
+    ticks = [x for x in (0.125, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128)
+             if r.or_lo.min() / 2 <= x <= r.or_hi.max() * 2]
     ax.minorticks_off()
-    ax.set_xlim(0.2, 40)
+    ax.set_xlim(min(r.or_lo.min() * 0.8, 0.8), max(r.or_hi.max() * 1.25, 1.25))
     ax.set_yticks(ypos, labels)
     for hy, g in heads:
         ax.text(-0.02, hy, g, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9,
@@ -181,15 +184,15 @@ def fig4_logit():
         ax.text(1.02, yi, f"{o:.2f}  ({lo:.2f}–{hi:.2f})", transform=ax.get_yaxis_transform(), va="center",
                 fontsize=8, color=INK2)
     ax.set_ylim(max(ypos) + 0.6, -0.6)
-    _xgrid(ax, [0.25, 0.5, 1, 2, 4, 8, 16, 32])
-    ax.set_xticks([0.25, 0.5, 1, 2, 4, 8, 16, 32], ["0.25", "0.5", "1", "2", "4", "8", "16", "32"])
+    _xgrid(ax, ticks)
+    ax.set_xticks(ticks, [f"{x:g}" for x in ticks])
     ax.set_xlabel("Odds ratio of negotiating X25519MLKEM768 (log scale), 95% CI")
     ax.legend(loc="upper right", frameon=True, facecolor=SURFACE, edgecolor="none", framealpha=1, fontsize=8,
               labelcolor=INK2)
     n, r2 = int(t.n.iloc[0]), t.pseudo_r2.iloc[0]
     _finish(fig, "fig4_logit_odds_ratios", "Hosting, not sector, predicts post-quantum adoption",
             f"Logistic regression of PQ on sector and hosting group, n = {n} reachable sites, pseudo-R² = {r2:.3f}\n"
-            "(sector alone: 0.015). Standard errors clustered by hosting ASN.",
+            f"(sector alone: {r2_sector:.3f}). Standard errors clustered by hosting ASN.",
             "Source: scan_v1 (12 Dec 2026), results/analysis/logit_pq.csv.")
 
 

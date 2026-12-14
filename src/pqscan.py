@@ -403,9 +403,11 @@ def classify(rec: dict) -> str:
     if not rec.get("reachable"):
         return "no_https"
     p = rec["probes"]
-    if p.get("pq_pref", {}).get("pq") or p.get("mlkem_only", {}).get("kind") == "server_hello":
+    # A ServerHello alone is not support: offered only a PQ group, some TLS 1.2 servers answer with
+    # RSA key exchange. Count a group only when the ServerHello's key_share names it ("pq" flag).
+    if p.get("pq_pref", {}).get("pq") or p.get("mlkem_only", {}).get("pq"):
         return "pq_hybrid"
-    if p.get("kyber_draft", {}).get("kind") == "server_hello":
+    if p.get("kyber_draft", {}).get("pq"):
         return "pre_standard_kyber_only"
     if p["classic"].get("version") == "TLSv1.3":
         return "tls13_classical"
@@ -472,7 +474,7 @@ def classify_mail(m: dict) -> str:
         return "unreachable"
     if k == "no_starttls":
         return "no_starttls"
-    if p.get("pq") or m.get("mlkem_only", {}).get("kind") == "server_hello":
+    if p.get("pq") or m.get("mlkem_only", {}).get("pq"):  # see classify(): a ServerHello alone is not support
         return "pq_hybrid"
     if p.get("version") == "TLSv1.3":
         return "tls13_classical"
