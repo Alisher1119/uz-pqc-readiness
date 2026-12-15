@@ -35,10 +35,7 @@ def main():
 
     flat = pd.read_csv(ROOT / "results/scan_v1_flat.csv", keep_default_na=False)
     lab = pd.read_csv(ROOT / f"data/lists/sectors_llm_{a.labels}.csv", keep_default_na=False)
-    lab["trusted"] = [st.trusted_sector(x, y) for x, y in zip(lab.source_sectors, lab.sources)]
-    df = flat.merge(lab[["domain", "trusted", "llm_sector", "confidence"]], on="domain", how="left")
-    df["sector"] = [t if t else (s if c in ("high", "medium") else "unclear")
-                    for t, s, c in zip(df.trusted, df.llm_sector, df.confidence)]
+    df = flat.merge(st.sectors(lab)[["domain", "sector"]], on="domain", how="left").fillna({"sector": "unclear"})
     df["hosting"] = df.as_name.map(lambda x: "Cloudflare" if "CLOUDFLARE" in x else ("Uzbek" if x.endswith(", UZ") else "foreign"))
     ips = {}
     for l in (ROOT / "runs/scan_v1.jsonl").open(encoding="utf-8"):

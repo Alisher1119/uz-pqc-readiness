@@ -85,8 +85,10 @@ def main():
     asn = mx_as()
     m["as_name"] = m.mx.str.lower().map(asn).fillna("")
     # MX hosts the DNS-only scan did not record as primary: origin AS of the IP the probe connected to.
-    # Looked up once via Team Cymru DNS and cached in runs/ (local), so reruns need no network.
-    cache_p = ROOT / "runs/mail_v1_ip_asn.json"
+    # Looked up once via Team Cymru DNS and cached locally (git-ignored), so reruns need no network.
+    # Not in runs/: that folder holds raw scan output only and is never edited (project rule).
+    cache_p = ROOT / "results/analysis/local/mail_ip_asn.json"
+    cache_p.parent.mkdir(parents=True, exist_ok=True)
     ip_as = json.loads(cache_p.read_text(encoding="utf-8")) if cache_p.exists() else {}
     miss = sorted({ip for ip, s in zip(m.ip, m.as_name) if ip and not s} - set(ip_as))
     if miss:
@@ -103,10 +105,7 @@ def main():
     m["hosting"] = [hosting(p, s) for p, s in zip(m.provider, m.as_name)]
 
     lab = pd.read_csv(ROOT / f"data/lists/sectors_llm_{a.labels}.csv", keep_default_na=False)
-    lab["trusted"] = [st.trusted_sector(x, y) for x, y in zip(lab.source_sectors, lab.sources)]
-    lab["sector"] = [t if t else (s if c in ("high", "medium") else "unclear")
-                     for t, s, c in zip(lab.trusted, lab.llm_sector, lab.confidence)]
-    m = m.merge(lab[["domain", "sector"]], on="domain", how="left").fillna({"sector": "unclear"})
+    m = m.merge(st.sectors(lab)[["domain", "sector"]], on="domain", how="left").fillna({"sector": "unclear"})
     web = pd.read_csv(ROOT / "results/scan_v1_flat.csv", keep_default_na=False)[["domain", "label"]]
     m = m.merge(web.rename(columns={"label": "web"}), on="domain", how="left")
 

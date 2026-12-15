@@ -140,94 +140,103 @@ L 459.648 69.12
     <g id="ytick_1">
      <g id="line2d_13"/>
      <g id="text_8">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="285.001837" transform="rotate(-0 144.244 285.001837)">Government</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="286.00135" transform="rotate(-0 144.244 286.00135)">Universities</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_14"/>
      <g id="text_9">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="264.999978" transform="rotate(-0 144.244 264.999978)">Health</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="267.630423" transform="rotate(-0 144.244 267.630423)">Health</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_15"/>
      <g id="text_10">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="244.942835" transform="rotate(-0 144.244 244.942835)">Telecom, ISP &amp; hosting</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="249.162025" transform="rotate(-0 144.244 249.162025)">Government</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_16"/>
      <g id="text_11">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="224.843504" transform="rotate(-0 144.244 224.843504)">Universities</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="230.804193" transform="rotate(-0 144.244 230.804193)">Telecom, ISP &amp; hosting</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_17"/>
      <g id="text_12">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="204.828549" transform="rotate(-0 144.244 204.828549)">Sector unclear</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="212.391078" transform="rotate(-0 144.244 212.391078)">Media &amp; news</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_18"/>
      <g id="text_13">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="184.771406" transform="rotate(-0 144.244 184.771406)">Media &amp; news</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="193.977964" transform="rotate(-0 144.244 193.977964)">Sector unclear</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_19"/>
      <g id="text_14">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="164.714263" transform="rotate(-0 144.244 164.714263)">Other business</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="175.564849" transform="rotate(-0 144.244 175.564849)">Other business</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_20"/>
      <g id="text_15">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="144.657121" transform="rotate(-0 144.244 144.657121)">Banks</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="157.151734" transform="rotate(-0 144.244 157.151734)">Banks</text>
      </g>
     </g>
     <g id="ytick_9">
      <g id="line2d_21"/>
      <g id="text_16">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="124.599978" transform="rotate(-0 144.244 124.599978)">E-commerce &amp; retail</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="138.738619" transform="rotate(-0 144.244 138.738619)">E-commerce &amp; retail</text>
      </g>
     </g>
     <g id="ytick_10">
      <g id="line2d_22"/>
      <g id="text_17">
-      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="84.485692" transform="rotate(-0 144.244 84.485692)">All domains</text>
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="120.325505" transform="rotate(-0 144.244 120.325505)">Schools &amp; edtech</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_23"/>
+     <g id="text_18">
+      <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="144.244" y="83.499275" transform="rotate(-0 144.244 83.499275)">All domains</text>
      </g>
     </g>
    </g>
    <g id="LineCollection_1">
-    <path d="M 164.274912 281.725714 
-L 206.381952 281.725714 
+    <path d="M 187.979616 282.712131 
+L 188.603424 282.712131 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 214.491456 261.668571 
-L 232.893792 261.668571 
+    <path d="M 214.491456 264.299016 
+L 232.893792 264.299016 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 147.744 241.611429 
-L 216.050976 241.611429 
+    <path d="M 160.843968 245.885902 
+L 219.793824 245.885902 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 195.153408 221.554286 
-L 222.289056 221.554286 
+    <path d="M 147.744 227.472787 
+L 221.04144 227.472787 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 214.491456 201.497143 
-L 254.415168 201.497143 
+    <path d="M 247.55328 209.059672 
+L 295.586496 209.059672 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 256.286592 181.44 
-L 312.741216 181.44 
+    <path d="M 218.858112 190.646557 
+L 259.405632 190.646557 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 225.72 161.382857 
-L 270.322272 161.382857 
+    <path d="M 221.665248 172.233443 
+L 271.569888 172.233443 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 147.744 141.325714 
-L 277.18416 141.325714 
+    <path d="M 147.744 153.820328 
+L 285.605568 153.820328 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 243.810432 121.268571 
-L 303.696 121.268571 
+    <path d="M 251.608032 135.407213 
+L 303.696 135.407213 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
-    <path d="M 207.941472 81.154286 
-L 247.55328 81.154286 
+    <path d="M 251.608032 116.994098 
+L 315.548352 116.994098 
+" clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
+    <path d="M 207.941472 80.167869 
+L 247.55328 80.167869 
 " clip-path="url(#pd48b32cee2)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
    </g>
    <g id="patch_3">
@@ -250,16 +259,17 @@ z
 " style="stroke: #fcfcfb; stroke-width: 1.5"/>
     </defs>
     <g>
-     <use xlink:href="#ma2c95c9188" x="206.381952" y="281.725714" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="214.491456" y="261.668571" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="216.050976" y="241.611429" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="222.289056" y="221.554286" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="254.415168" y="201.497143" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="256.286592" y="181.44" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="270.322272" y="161.382857" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="277.18416" y="141.325714" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="303.696" y="121.268571" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#ma2c95c9188" x="247.55328" y="81.154286" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="188.603424" y="282.712131" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="214.491456" y="264.299016" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="219.793824" y="245.885902" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="221.04144" y="227.472787" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="247.55328" y="209.059672" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="259.405632" y="190.646557" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="271.569888" y="172.233443" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="285.605568" y="153.820328" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="303.696" y="135.407213" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="315.548352" y="116.994098" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#ma2c95c9188" x="247.55328" y="80.167869" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="PathCollection_2">
@@ -277,50 +287,54 @@ z
 " style="stroke: #fcfcfb; stroke-width: 1.5"/>
     </defs>
     <g>
-     <use xlink:href="#me6dc222b33" x="164.274912" y="281.725714" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="232.893792" y="261.668571" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="147.744" y="241.611429" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="195.153408" y="221.554286" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="214.491456" y="201.497143" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="312.741216" y="181.44" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="225.72" y="161.382857" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="147.744" y="141.325714" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="243.810432" y="121.268571" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
-     <use xlink:href="#me6dc222b33" x="207.941472" y="81.154286" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="187.979616" y="282.712131" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="232.893792" y="264.299016" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="160.843968" y="245.885902" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="147.744" y="227.472787" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="295.586496" y="209.059672" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="218.858112" y="190.646557" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="221.665248" y="172.233443" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="147.744" y="153.820328" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="251.608032" y="135.407213" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="251.608032" y="116.994098" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
+     <use xlink:href="#me6dc222b33" x="207.941472" y="80.167869" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
     </g>
    </g>
-   <g id="text_18">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="283.796027" transform="rotate(-0 465.88608 283.796027)">19% · 5%  (32/19)</text>
-   </g>
    <g id="text_19">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="263.738884" transform="rotate(-0 465.88608 263.738884)">21% · 27%  (14/11)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="284.782444" transform="rotate(-0 465.88608 284.782444)">13% · 13%  (107/85)</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="243.681741" transform="rotate(-0 465.88608 243.681741)">22% · 0%  (32/24)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="266.369329" transform="rotate(-0 465.88608 266.369329)">21% · 27%  (14/11)</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="223.624598" transform="rotate(-0 465.88608 223.624598)">24% · 15%  (117/92)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="247.956214" transform="rotate(-0 465.88608 247.956214)">23% · 4%  (39/24)</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="203.567455" transform="rotate(-0 465.88608 203.567455)">34% · 21%  (345/229)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="229.543099" transform="rotate(-0 465.88608 229.543099)">24% · 0%  (34/25)</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="183.510312" transform="rotate(-0 465.88608 183.510312)">35% · 53%  (23/17)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="211.129985" transform="rotate(-0 465.88608 211.129985)">32% · 47%  (25/19)</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="163.45317" transform="rotate(-0 465.88608 163.45317)">39% · 25%  (61/36)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="192.71687" transform="rotate(-0 465.88608 192.71687)">36% · 23%  (327/215)</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="143.396027" transform="rotate(-0 465.88608 143.396027)">42% · 0%  (41/33)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="174.303755" transform="rotate(-0 465.88608 174.303755)">40% · 24%  (63/38)</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="123.338884" transform="rotate(-0 465.88608 123.338884)">50% · 31%  (16/13)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="155.89064" transform="rotate(-0 465.88608 155.89064)">44% · 0%  (43/35)</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="83.224598" transform="rotate(-0 465.88608 83.224598)">32% · 19%  (709/493)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="137.477526" transform="rotate(-0 465.88608 137.477526)">50% · 33%  (18/15)</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #898781" x="465.88608" y="65.22231" transform="rotate(-0 465.88608 65.22231)">web · mail  (n)</text>
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="119.064411" transform="rotate(-0 465.88608 119.064411)">54% · 33%  (26/15)</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="465.88608" y="82.238181" transform="rotate(-0 465.88608 82.238181)">32% · 19%  (709/493)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #898781" x="465.88608" y="65.715519" transform="rotate(-0 465.88608 65.715519)">web · mail  (n)</text>
    </g>
    <g id="legend_1">
     <g id="PathCollection_3">
@@ -328,7 +342,7 @@ z
       <use xlink:href="#ma2c95c9188" x="237.16225" y="58.136406" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5"/>
      </g>
     </g>
-    <g id="text_29">
+    <g id="text_31">
      <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="251.56225" y="60.236406" transform="rotate(-0 251.56225 60.236406)">Web (HTTPS)</text>
     </g>
     <g id="PathCollection_4">
@@ -336,19 +350,19 @@ z
       <use xlink:href="#me6dc222b33" x="321.57725" y="58.136406" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5"/>
      </g>
     </g>
-    <g id="text_30">
+    <g id="text_32">
      <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="335.97725" y="60.236406" transform="rotate(-0 335.97725 60.236406)">Mail (SMTP)</text>
     </g>
    </g>
   </g>
-  <g id="text_31">
+  <g id="text_33">
    <text style="font-weight: 600; font-size: 12px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b0b0b" x="5.472" y="10.61175" transform="rotate(-0 5.472 10.61175)">Mail lags the web in almost every sector</text>
   </g>
-  <g id="text_32">
+  <g id="text_34">
    <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(5.472 29.813502)">Share of sites (web) and of mail servers that answered STARTTLS (mail) negotiating hybrid ML-KEM.</text>
    <text style="font-size: 9px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(5.472 39.776256)">Sectors with at least 10 answers on both; bank, telecom and government mail: no or one PQ server.</text>
   </g>
-  <g id="text_33">
+  <g id="text_35">
    <text style="font-size: 7.5px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #898781" x="5.472" y="340.565631" transform="rotate(-0 5.472 340.565631)">Sources: scan_v1 (web, 12 Dec 2026); mail_v1 (SMTP STARTTLS, 15 Dec 2026).</text>
   </g>
  </g>

@@ -52,14 +52,13 @@ def main():
             continue
         # scan_v1 stored MX names without preference; use the provider most of the names point to
         provs = [provider(m.lower(), r["domain"]) for m in mx]
-        name, status = max(set(provs), key=provs.count)
+        # ties (e.g. one Yandex and one own-domain MX): sorted() makes the pick reproducible; named providers
+        # sort before the lower-case catch-all groups, so they win ties
+        name, status = max(sorted(set(provs)), key=provs.count)
         rows.append({"domain": r["domain"], "provider": name, "pq_status": status})
     df = pd.DataFrame(rows)
     lab = pd.read_csv(ROOT / "data/lists/sectors_llm_consensus_v2.csv", keep_default_na=False)
-    lab["trusted"] = [st.trusted_sector(x, y) for x, y in zip(lab.source_sectors, lab.sources)]
-    lab["sector"] = [t if t else (s if c in ("high", "medium") else "unclear")
-                     for t, s, c in zip(lab.trusted, lab.llm_sector, lab.confidence)]
-    df = df.merge(lab[["domain", "sector"]], on="domain", how="left").fillna({"sector": "unclear"})
+    df = df.merge(st.sectors(lab)[["domain", "sector"]], on="domain", how="left").fillna({"sector": "unclear"})
 
     with_mx = df[df.provider != "no MX"]
     t = df.groupby(["provider", "pq_status"]).size().rename("domains").reset_index()

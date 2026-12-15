@@ -1,8 +1,9 @@
 """Aggregate tables of scan_v1 by sector and hosting, with Wilson 95% CIs. Aggregates only: no per-domain rows.
 
 Sector of a domain: the source-based sector (Central Bank list, Wikipedia, gov.uz portal, manual list) if there is one,
-otherwise the local model's label (data/lists/sectors_llm_<tag>.csv) when its confidence is high or medium,
-otherwise "unclear". Sector guesses that build_domain_list.py made from Tranco names alone are not trusted.
+otherwise the author's manual override (data/lists/sector_overrides.csv), otherwise the local model's label
+(data/lists/sectors_llm_<tag>.csv) when its confidence is high or medium, otherwise "unclear". See sectors().
+Sector guesses that build_domain_list.py made from Tranco names alone are not trusted.
 Hosting group from the origin ASN of the first A record: Cloudflare / foreign (other non-UZ ASN) / Uzbek (ASN registered in UZ).
 
 Run:  python -I src/analysis/sector_tables.py [--labels gemma3-27b_v2]      Output: results/analysis/*.csv
@@ -24,6 +25,29 @@ def trusted_sector(source_sectors: str, sources: str) -> str:
         s = source_sectors.split(";")[0]
         return SOURCE_MAP.get(s, s)
     return ""
+
+
+OVERRIDES = ROOT / "data/lists/sector_overrides.csv"
+
+
+def sectors(lab: pd.DataFrame) -> pd.DataFrame:
+    """Final sector per domain, in this order: source-based sector; the author's manual override
+    (data/lists/sector_overrides.csv, reviewed 2026-12-16); the model label when its confidence is high or medium;
+    else "unclear". lab: a sectors_llm_<tag>.csv table. Returns domain, sector, sector_from."""
+    ov = (pd.read_csv(OVERRIDES, keep_default_na=False).set_index("domain").sector
+          if OVERRIDES.exists() else pd.Series(dtype=str))
+    out = []
+    for d, ss, src, llm, conf in zip(lab.domain, lab.source_sectors, lab.sources, lab.llm_sector, lab.confidence):
+        t = trusted_sector(ss, src)
+        if t:
+            out.append((d, t, "source"))
+        elif d in ov.index:
+            out.append((d, ov[d], "override"))
+        elif llm and conf in ("high", "medium"):
+            out.append((d, llm, "model"))
+        else:
+            out.append((d, "unclear", "model"))
+    return pd.DataFrame(out, columns=["domain", "sector", "sector_from"])
 
 
 def wilson(k, n, z=1.96):
@@ -49,19 +73,8 @@ def main():
     a = ap.parse_args()
     flat = pd.read_csv(ROOT / "results/scan_v1_flat.csv", keep_default_na=False)
     lab = pd.read_csv(ROOT / f"data/lists/sectors_llm_{a.labels}.csv", keep_default_na=False)
-    lab["trusted"] = [trusted_sector(x, y) for x, y in zip(lab.source_sectors, lab.sources)]
     df = flat.drop(columns=["sectors", "sources", "tranco_rank"], errors="ignore").merge(
-        lab[["domain", "trusted", "llm_sector", "confidence", "tranco_rank"]], on="domain", how="left")
-
-    def sector(r):
-        if r.trusted:
-            return r.trusted
-        if r.llm_sector and r.confidence in ("high", "medium"):
-            return r.llm_sector
-        return "unclear"
-
-    df["sector"] = df.apply(sector, axis=1)
-    df["sector_from"] = df.trusted.map(lambda s: "source" if s else "model")
+        sectors(lab), on="domain", how="left")
     df["hosting"] = df.as_name.map(lambda a: "Cloudflare" if "CLOUDFLARE" in a else ("Uzbek" if a.endswith(", UZ") else ("foreign" if a else "unknown")))
     df["reachable"] = df.label != "no_https"
     r = df[df.reachable].copy()

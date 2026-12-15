@@ -1,10 +1,10 @@
 provider,pq_status,domains,pct_of_domains_with_mx
-self-hosted (own domain),unknown,380,57.2
+self-hosted (own domain),unknown,379,57.1
 no MX,n/a,108,
 other foreign host,unknown,71,10.7
 Google,pq_hybrid,63,9.5
 Yandex,tls13_classical,52,7.8
-other .uz host,unknown,46,6.9
+other .uz host,unknown,47,7.1
 Mail.ru,tls12_or_older,25,3.8
 Microsoft,tls13_classical,17,2.6
 Cloudflare,pq_hybrid,10,1.5

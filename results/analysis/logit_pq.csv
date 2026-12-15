@@ -1,37 +1,37 @@
 model,term,odds_ratio,or_lo,or_hi,p,n,pseudo_r2
-sector_only,Intercept,0.49,0.18,1.29,0.1474,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.bank]",1.45,0.58,3.63,0.4251,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.ecommerce_retail]",2.05,0.94,4.48,0.0723,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.government]",0.47,0.15,1.52,0.2099,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.media_news]",1.09,0.54,2.23,0.8069,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.other_business]",1.33,0.8,2.2,0.2686,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.school_edtech]",1.79,0.84,3.83,0.131,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.telecom_isp_hosting]",0.57,0.2,1.67,0.3094,709,0.017
-sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.university]",0.64,0.28,1.48,0.2986,709,0.017
-sector_hosting,Intercept,0.18,0.12,0.28,0.0,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.bank]",2.15,0.72,6.43,0.1697,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.ecommerce_retail]",2.35,1.12,4.91,0.0231,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.government]",1.05,0.28,4.01,0.9413,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.media_news]",0.83,0.25,2.74,0.7585,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.other_business]",1.33,0.74,2.39,0.3398,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.school_edtech]",1.44,0.45,4.58,0.5352,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.telecom_isp_hosting]",0.98,0.33,2.94,0.9721,709,0.218
-sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.university]",1.19,0.67,2.12,0.5436,709,0.218
-sector_hosting,"C(hosting, Treatment('Uzbek'))[T.Cloudflare]",27.99,18.34,42.73,0.0,709,0.218
-sector_hosting,"C(hosting, Treatment('Uzbek'))[T.foreign]",3.13,1.41,6.96,0.0051,709,0.218
-sector_hosting_server,Intercept,0.16,0.1,0.26,0.0,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.bank]",1.98,0.62,6.3,0.247,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.ecommerce_retail]",1.65,0.69,3.95,0.2629,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.government]",0.94,0.25,3.55,0.9262,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.media_news]",0.86,0.23,3.19,0.8219,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.other_business]",1.26,0.7,2.26,0.4392,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.school_edtech]",1.36,0.36,5.07,0.6508,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.telecom_isp_hosting]",1.08,0.36,3.24,0.8967,709,0.238
-sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.university]",1.13,0.64,2.0,0.6699,709,0.238
-sector_hosting_server,"C(hosting, Treatment('Uzbek'))[T.Cloudflare]",14.65,1.49,144.1,0.0214,709,0.238
-sector_hosting_server,"C(hosting, Treatment('Uzbek'))[T.foreign]",2.73,1.41,5.28,0.0029,709,0.238
-sector_hosting_server,"C(server_family, Treatment('nginx'))[T.apache]",0.43,0.09,2.02,0.2861,709,0.238
-sector_hosting_server,"C(server_family, Treatment('nginx'))[T.cloudflare]",2.2,0.19,25.89,0.5309,709,0.238
-sector_hosting_server,"C(server_family, Treatment('nginx'))[T.none]",1.76,1.05,2.94,0.0313,709,0.238
-sector_hosting_server,"C(server_family, Treatment('nginx'))[T.openresty]",4.73,1.96,11.4,0.0005,709,0.238
-sector_hosting_server,"C(server_family, Treatment('nginx'))[T.other]",2.26,0.68,7.54,0.1849,709,0.238
+sector_only,Intercept,0.52,0.2,1.38,0.1885,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.bank]",1.52,0.65,3.6,0.3362,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.ecommerce_retail]",1.93,0.83,4.49,0.1291,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.government]",0.58,0.23,1.45,0.2409,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.media_news]",0.91,0.45,1.81,0.7802,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.other_business]",1.27,0.75,2.13,0.3731,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.school_edtech]",2.25,0.7,7.16,0.1712,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.telecom_isp_hosting]",0.59,0.19,1.89,0.3768,709,0.041
+sector_only,"C(sector_g, Treatment('other_or_unclear'))[T.university]",0.29,0.11,0.78,0.0147,709,0.041
+sector_hosting,Intercept,0.19,0.13,0.3,0.0,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.bank]",2.18,0.78,6.1,0.1364,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.ecommerce_retail]",2.38,1.12,5.04,0.0237,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.government]",1.35,0.63,2.9,0.442,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.media_news]",0.75,0.25,2.29,0.6185,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.other_business]",1.39,0.77,2.5,0.2808,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.school_edtech]",2.12,0.5,8.95,0.3073,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.telecom_isp_hosting]",1.07,0.34,3.37,0.9051,709,0.226
+sector_hosting,"C(sector_g, Treatment('other_or_unclear'))[T.university]",0.62,0.29,1.29,0.2002,709,0.226
+sector_hosting,"C(hosting, Treatment('Uzbek'))[T.Cloudflare]",25.86,17.31,38.65,0.0,709,0.226
+sector_hosting,"C(hosting, Treatment('Uzbek'))[T.foreign]",2.79,1.32,5.87,0.0071,709,0.226
+sector_hosting_server,Intercept,0.17,0.11,0.27,0.0,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.bank]",2.0,0.66,6.04,0.2186,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.ecommerce_retail]",1.71,0.75,3.88,0.2013,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.government]",1.26,0.6,2.64,0.5446,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.media_news]",0.78,0.24,2.54,0.6761,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.other_business]",1.33,0.73,2.44,0.3498,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.school_edtech]",2.29,0.48,10.81,0.2963,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.telecom_isp_hosting]",1.17,0.38,3.62,0.7891,709,0.247
+sector_hosting_server,"C(sector_g, Treatment('other_or_unclear'))[T.university]",0.56,0.29,1.09,0.0892,709,0.247
+sector_hosting_server,"C(hosting, Treatment('Uzbek'))[T.Cloudflare]",13.76,1.44,131.68,0.0229,709,0.247
+sector_hosting_server,"C(hosting, Treatment('Uzbek'))[T.foreign]",2.46,1.37,4.44,0.0027,709,0.247
+sector_hosting_server,"C(server_family, Treatment('nginx'))[T.apache]",0.47,0.11,2.06,0.314,709,0.247
+sector_hosting_server,"C(server_family, Treatment('nginx'))[T.cloudflare]",2.19,0.19,24.81,0.5278,709,0.247
+sector_hosting_server,"C(server_family, Treatment('nginx'))[T.none]",1.78,1.07,2.97,0.0271,709,0.247
+sector_hosting_server,"C(server_family, Treatment('nginx'))[T.openresty]",6.02,2.41,15.01,0.0001,709,0.247
+sector_hosting_server,"C(server_family, Treatment('nginx'))[T.other]",2.16,0.66,7.03,0.2007,709,0.247
