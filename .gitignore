@@ -22,3 +22,6 @@ results/local/
 
 # marks the work PC; run_home.py refuses to scan there
 .work_pc
+
+# dated local backups of runs/ and other local-only files (per-domain data: never commit)
+backups/
