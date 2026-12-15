@@ -7,7 +7,7 @@
     python src/run_home.py --web --tag scan_v3   # later months
 
 Each step resumes if interrupted, and skips work already done. Results go to runs/ (git-ignored on purpose:
-per-domain data stays off GitHub). Copy the new runs/*.jsonl files to the work PC's runs/ folder unchanged.
+per-domain data stays off GitHub). Analysis also runs on this PC; back up runs/ privately (backups/, then off disk).
 """
 import argparse
 import socket
@@ -63,7 +63,7 @@ def main():
         step("web controls", "--controls")
         step(f"web scan {a.tag}", "--tag", a.tag)
 
-    print("\nDone. Copy these to the work PC (E:\\research\\post-quantum\\runs\\), unchanged:")
+    print("\nDone. Files in runs/ (per-domain data: back up privately, never to GitHub):")
     for p in sorted(RUNS.glob("*.jsonl")):
         print(f"  {p.name:28} {sum(1 for _ in p.open(encoding='utf-8')):5} lines  {dt.datetime.fromtimestamp(p.stat().st_mtime):%Y-%m-%d %H:%M}")
 
