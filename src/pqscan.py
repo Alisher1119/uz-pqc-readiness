@@ -84,7 +84,9 @@ def _ext(t: int, body: bytes) -> bytes:
     return struct.pack("!HH", t, len(body)) + body
 
 
-def client_hello(host: str, groups: list[int], shares: list[int]) -> bytes:
+def client_hello(host: str, groups: list[int], shares: list[int], alpn: bool = True) -> bytes:
+    """alpn=True offers http/1.1 (web). Mail probes pass False: some MTAs reject an HTTP ALPN offer
+    with alert 120 (no_application_protocol), which would hide their key-exchange answer."""
     ciphers = [0x1301, 0x1302, 0x1303, 0xC02B, 0xC02F, 0xC02C, 0xC030, 0xCCA9, 0xCCA8,
                0xC013, 0xC014, 0x009C, 0x009D, 0x002F, 0x0035]
     sigalgs = [0x0403, 0x0804, 0x0401, 0x0503, 0x0805, 0x0501, 0x0806, 0x0601, 0x0201, 0x0203]
@@ -95,7 +97,7 @@ def client_hello(host: str, groups: list[int], shares: list[int]) -> bytes:
         _ext(0x000B, b"\x01\x00"),
         _ext(0x000A, struct.pack("!H", 2 * len(groups)) + b"".join(struct.pack("!H", g) for g in groups)),
         _ext(0x000D, struct.pack("!H", 2 * len(sigalgs)) + b"".join(struct.pack("!H", s) for s in sigalgs)),
-        _ext(0x0010, b"\x00\x09\x08http/1.1"),
+        _ext(0x0010, b"\x00\x09\x08http/1.1") if alpn else b"",
         _ext(0x0017, b""),
         _ext(0x0023, b""),
         _ext(0x002B, b"\x04\x03\x04\x03\x03"),
@@ -144,8 +146,9 @@ def _parse_server_hello(body: bytes) -> dict:
     return res
 
 
-def _hello_exchange(s: socket.socket, host: str, groups: list[int], shares: list[int], t0: float) -> dict:
-    s.sendall(client_hello(host, groups, shares))
+def _hello_exchange(s: socket.socket, host: str, groups: list[int], shares: list[int], t0: float,
+                    alpn: bool = True) -> dict:
+    s.sendall(client_hello(host, groups, shares, alpn))
     hs = b""
     while True:
         hdr = _recv_exact(s, 5)
@@ -429,14 +432,33 @@ def _smtp_line(f) -> tuple[int, list[str]]:
             return int(l[:3]), lines
 
 
+def _resolve_a(host: str, tries: int = 4) -> str | None:
+    """First A record of host, retried: on some networks (seen on a mobile network, 2026-12-15) the system
+    resolver fails under parallel load, which made reachable mail servers look unreachable."""
+    for i in range(tries):
+        try:
+            return sorted(r.address for r in dns.resolver.resolve(host, "A", lifetime=TIMEOUT))[0]
+        except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
+            return None
+        except Exception:
+            time.sleep(1 + i)
+    try:
+        return socket.gethostbyname(host)
+    except OSError:
+        return None
+
+
 def smtp_probe(mx: str, port: int = 25) -> dict:
     """Connect to a mail server, EHLO, STARTTLS, then send our ClientHello offering X25519MLKEM768 first.
-    Reads only the server's first TLS reply; sends no mail. One connection per probe."""
-    out: dict = {"mx": mx}
+    Reads only the server's first TLS reply; sends no mail. One connection per probe. No ALPN is offered."""
+    out: dict = {"mx": mx, "ip": _resolve_a(mx)}
+    if not out["ip"]:
+        out["pq_pref"] = {"kind": "dns_fail"}
+        return out
     for name in ("pq_pref", "mlkem_only"):
         t0 = time.perf_counter()
         try:
-            with socket.create_connection((mx, port), timeout=TIMEOUT) as s:
+            with socket.create_connection((out["ip"], port), timeout=TIMEOUT) as s:
                 s.settimeout(TIMEOUT)
                 f = s.makefile("rb")
                 code, lines = _smtp_line(f)
@@ -457,7 +479,7 @@ def smtp_probe(mx: str, port: int = 25) -> dict:
                 if code != 220:
                     out[name] = {"kind": f"starttls_{code}"}
                     continue
-                out[name] = _hello_exchange(s, mx, *PROBES[name], t0)
+                out[name] = _hello_exchange(s, mx, *PROBES[name], t0, alpn=False)
         except socket.timeout:
             out[name] = {"kind": "timeout"}
         except (ConnectionError, OSError, ValueError) as e:
@@ -470,6 +492,8 @@ def smtp_probe(mx: str, port: int = 25) -> dict:
 def classify_mail(m: dict) -> str:
     p = m.get("pq_pref", {})
     k = p.get("kind", "")
+    if k == "dns_fail":
+        return "mx_unresolved"
     if k.startswith(("timeout", "conn_error")):
         return "unreachable"
     if k == "no_starttls":
