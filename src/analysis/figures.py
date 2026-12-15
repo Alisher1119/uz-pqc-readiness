@@ -39,6 +39,7 @@ plt.rcParams.update({
     "xtick.color": MUTED, "ytick.color": INK2, "xtick.labelcolor": INK2, "ytick.labelcolor": INK2,
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False,
     "grid.color": GRID, "grid.linewidth": 0.6, "svg.fonttype": "none",
+    "svg.hashsalt": "uz-pqc-readiness",  # stable element ids: reruns on unchanged data give identical SVGs
 })
 
 
@@ -52,7 +53,7 @@ def _finish(fig, name, title, subtitle, source=SOURCE):
     fig.text(0.01, 0.01, source, ha="left", va="bottom", fontsize=7.5, color=MUTED)
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "svg"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=200)
+        fig.savefig(OUT / f"{name}.{ext}", dpi=200, metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
     print("wrote", OUT / f"{name}.png")
 
@@ -196,8 +197,85 @@ def fig4_logit():
             "Source: scan_v1 (12 Dec 2026), results/analysis/logit_pq.csv.")
 
 
+MAIL_SOURCE = "Source: SMTP STARTTLS probes of each domain's primary MX, 15 Dec 2026 (mail_v1, one retry)."
+# Mail outcome colours: first three categorical slots (validated all-pairs); identity also given by legend + labels.
+MAIL_COLORS = {"pq_hybrid": "#2a78d6", "tls13_classical": "#eb6834", "tls12_or_older": "#1baf7a"}
+MAIL_LABEL = {"pq_hybrid": "Hybrid ML-KEM", "tls13_classical": "TLS 1.3, classical", "tls12_or_older": "TLS 1.2 or older"}
+
+
+def fig5_mail_provider():
+    t = pd.read_csv(IN / "mail_by_provider_measured.csv").set_index("provider")
+    cols = [c for c in MAIL_COLORS if c in t.columns]
+    t["answered"] = t[cols].sum(axis=1)
+    t = t[t.answered > 0]
+    names = {"self-hosted (own domain)": "Self-hosted (own domain)", "other .uz host": "Other .uz host",
+             "other foreign host": "Other foreign host"}
+    order = ["Google", "Cloudflare", "Microsoft", "Yandex", "Mail.ru", "Other foreign host", "Other .uz host",
+             "Self-hosted (own domain)"]
+    t.index = [names.get(i, i) for i in t.index]
+    t = t.loc[[o for o in order if o in t.index]]
+    y = np.arange(len(t))[::-1]
+    fig, ax = plt.subplots(figsize=(7.6, 4.4))
+    fig.subplots_adjust(left=0.3, right=0.97, top=0.76, bottom=0.17)
+    left = np.zeros(len(t))
+    for c in cols:
+        w = 100 * t[c] / t.answered
+        ax.barh(y, w, left=left, height=0.6, color=MAIL_COLORS[c], edgecolor=SURFACE, linewidth=2, label=MAIL_LABEL[c])
+        for yi, l0, wi in zip(y, left, w):
+            if wi >= 9:
+                ax.text(l0 + wi / 2, yi, f"{wi:.0f}%", ha="center", va="center", fontsize=8,
+                        color="#0b0b0b" if c == "tls12_or_older" else "#ffffff")
+        left += w
+    ax.set_yticks(y, [f"{i}  (n={int(n)})" for i, n in zip(t.index, t.answered)])
+    ax.set_xlim(0, 100)
+    _xgrid(ax, range(0, 101, 25))
+    ax.set_xlabel("Share of domains whose mail server completed STARTTLS (%)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.35, 1.0), ncol=3, frameon=False, fontsize=8, labelcolor=INK2)
+    _finish(fig, "fig5_mail_by_provider", "Mail: the provider decides even more",
+            "Key exchange chosen by each domain's primary mail server, by mail provider. n = domains whose server\n"
+            "answered STARTTLS; unreachable and refusing servers are excluded.", MAIL_SOURCE)
+
+
+def fig6_web_vs_mail():
+    web = pd.read_csv(IN / "by_sector.csv").set_index("sector")
+    mail = pd.read_csv(IN / "mail_by_sector.csv").set_index("sector")
+    keep = [s for s in mail.index if s != "All" and s in web.index and mail.loc[s, "answered"] >= 10
+            and web.loc[s, "n_reachable"] >= 10]
+    t = pd.DataFrame({"web": web.loc[keep, "pq_pct"], "mail": mail.loc[keep, "pq_pct"],
+                      "n_web": web.loc[keep, "n_reachable"], "n_mail": mail.loc[keep, "answered"]})
+    t = t.sort_values("web")
+    t.loc["All"] = [web.loc["All", "pq_pct"], mail.loc["All", "pq_pct"], web.loc["All", "n_reachable"],
+                    mail.loc["All", "answered"]]
+    y = np.arange(len(t))
+    y[-1] += 1  # gap before the national row
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
+    fig.subplots_adjust(left=0.27, right=0.84, top=0.8, bottom=0.15)
+    ax.hlines(y, t[["web", "mail"]].min(axis=1), t[["web", "mail"]].max(axis=1), color=AXIS, lw=2, zorder=1)
+    ax.scatter(t.web, y, s=40, color=MAIL_COLORS["pq_hybrid"], edgecolor=SURFACE, lw=1.5, zorder=3, label="Web (HTTPS)",
+               clip_on=False)
+    ax.scatter(t.mail, y, s=40, color=MAIL_COLORS["tls13_classical"], edgecolor=SURFACE, lw=1.5, zorder=3,
+               label="Mail (SMTP)", clip_on=False)
+    ax.set_yticks(y, [("All domains" if s == "All" else SECTOR_LABEL.get(s, s)) for s in t.index])
+    for yi, (w, m_, nw, nm) in zip(y, t[["web", "mail", "n_web", "n_mail"]].values):
+        ax.text(1.02, yi, f"{w:.0f}% · {m_:.0f}%  ({int(nw)}/{int(nm)})", transform=ax.get_yaxis_transform(),
+                va="center", fontsize=8, color=INK2)
+    ax.text(1.02, y[-1] + 0.9, "web · mail  (n)", transform=ax.get_yaxis_transform(), va="center", fontsize=8,
+            color=MUTED)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-0.6, y[-1] + 0.6)
+    _xgrid(ax, range(0, 101, 20))
+    ax.set_xlabel("Share negotiating X25519MLKEM768 (%)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=8, labelcolor=INK2)
+    _finish(fig, "fig6_web_vs_mail_by_sector", "Mail lags the web in almost every sector",
+            "Share of sites (web) and of mail servers that answered STARTTLS (mail) negotiating hybrid ML-KEM.\n"
+            "Sectors with at least 10 answers on both; bank, telecom and government mail: no or one PQ server.",
+            "Sources: scan_v1 (web, 12 Dec 2026); mail_v1 (SMTP STARTTLS, 15 Dec 2026).")
+
+
 if __name__ == "__main__":
     fig1_sector()
     fig2_hosting()
     fig3_leverage()
     fig4_logit()
+    fig5_mail_provider()
+    fig6_web_vs_mail()

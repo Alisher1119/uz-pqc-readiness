@@ -1,14 +1,14 @@
-sector,Google,Mail.ru,Microsoft,Yandex,other .uz host,other foreign host,self-hosted (own domain),All
-bank,0,1,1,0,0,4,35,41
-ecommerce_retail,2,2,0,0,1,8,3,16
-government,1,0,0,0,6,1,21,29
-health,3,0,0,4,1,2,2,12
-media_news,8,1,0,2,2,1,5,19
-ngo_other,0,0,0,0,0,1,1,2
-other_business,6,4,0,7,1,15,18,51
-payments_fintech,2,0,2,1,0,1,3,9
-school_edtech,2,0,0,0,0,3,10,15
-telecom_isp_hosting,0,2,0,2,2,2,25,33
-unclear,29,14,7,30,23,35,180,318
-university,10,1,7,4,10,6,81,119
-All,63,25,17,50,46,79,384,664
+sector,Cloudflare,Google,Mail.ru,Microsoft,Yandex,other .uz host,other foreign host,self-hosted (own domain),All
+bank,0,0,1,1,0,0,4,35,41
+ecommerce_retail,0,2,2,0,1,1,8,2,16
+government,0,1,0,0,0,6,1,21,29
+health,0,3,0,0,4,1,2,2,12
+media_news,0,8,1,0,2,2,1,5,19
+ngo_other,0,0,0,0,0,0,1,1,2
+other_business,0,6,4,0,7,1,15,18,51
+payments_fintech,0,2,0,2,1,0,1,3,9
+school_edtech,1,2,0,0,0,0,2,10,15
+telecom_isp_hosting,0,0,2,0,2,2,2,25,33
+unclear,9,29,14,7,31,23,28,177,318
+university,0,10,1,7,4,10,6,81,119
+All,10,63,25,17,52,46,71,380,664

@@ -1,0 +1,9 @@
+provider,mx_unresolved,no_starttls,pq_hybrid,tls12_or_older,tls13_classical,tls_error,unreachable,domains
+self-hosted (own domain),9,10,12,46,178,15,103,373
+other foreign host,1,0,8,8,37,9,2,65
+Google,0,0,64,0,0,0,0,64
+Yandex,0,0,0,0,54,0,1,55
+other .uz host,0,0,1,22,11,1,10,45
+Mail.ru,0,0,0,25,0,0,0,25
+Microsoft,0,0,0,0,17,0,0,17
+Cloudflare,0,0,10,0,0,0,0,10

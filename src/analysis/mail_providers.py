@@ -24,6 +24,7 @@ OUT = ROOT / "results" / "analysis"
 PROVIDERS = [
     ("google.com", "Google", "pq_hybrid"), ("googlemail.com", "Google", "pq_hybrid"),
     ("cf-emailsecurity.net", "Cloudflare", "pq_hybrid"),
+    ("mx.cloudflare.net", "Cloudflare", "pq_hybrid"),  # Cloudflare Email Routing (route1/2/3.mx.cloudflare.net)
     ("outlook.com", "Microsoft", "tls13_classical"),
     ("yandex", "Yandex", "tls13_classical"),
     ("mail.ru", "Mail.ru", "tls12_or_older"),

@@ -1,0 +1,8 @@
+mail_label,domains,pct
+tls13_classical,297,45.4
+unreachable,116,17.7
+tls12_or_older,101,15.4
+pq_hybrid,95,14.5
+tls_error,25,3.8
+no_starttls,10,1.5
+mx_unresolved,10,1.5

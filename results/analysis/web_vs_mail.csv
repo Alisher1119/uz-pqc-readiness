@@ -1,0 +1,5 @@
+web,mail PQ,mail classical,mail no answer,All
+no HTTPS,3,15,17,35
+web PQ,51,104,39,194
+web classical,41,279,105,425
+All,95,398,161,654
