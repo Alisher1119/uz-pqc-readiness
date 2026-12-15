@@ -19,3 +19,6 @@ data/lists/sector_llm_cache.jsonl
 # real hosting-provider names and their key (public tables use pseudonyms)
 results/analysis/local/
 results/local/
+
+# marks the work PC; run_home.py refuses to scan there
+.work_pc

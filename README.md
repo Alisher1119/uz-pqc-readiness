@@ -14,6 +14,7 @@ All probes are ordinary client handshakes to public websites: no logins, no vuln
 ## Layout
 
 - `src/pqscan.py`: probes. `src/run_scan.py`: standalone runner (`python src/run_scan.py --controls`, then `python src/run_scan.py`; `--tag scan_v2` for a repeat scan; `--mail` for mail servers via SMTP STARTTLS, no mail is sent).
+- `src/run_home.py`: one command for the home PC: `python src/run_home.py` (mail hosting via DNS, then the STARTTLS mail scan if port 25 is open); add `--web` for the monthly repeat web scan (`scan_v2`, `scan_v3`, …). Per-domain results stay in `runs/` (not published).
 - `src/analysis/`: sector labels (local models), sector/hosting tables, provider-leverage curve and regression. `figures.py` draws `results/figures/` from the aggregate tables (needs `matplotlib`).
 - `src/build_domain_list.py`: builds `data/lists/domains_v1.csv` (772 .uz domains) from the Tranco top-1M list, the Central Bank of Uzbekistan's bank list, Wikipedia lists and the government portal.
 - `src/pq_readiness.ipynb`: analysis of `runs/scan_v1.jsonl` into `results/`.
