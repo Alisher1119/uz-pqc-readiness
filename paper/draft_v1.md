@@ -52,9 +52,14 @@ We probed 772 Uzbek (.uz) domains with a purpose-built TLS 1.3 client that offer
 - **Deployment measurements.**
   - *Global scans:* [7], [8], and Cloudflare's origin data [6].
   - *Country and sector studies:* the UK [17].
-  - *Mail delivery paths:* [16]; see also inbound SMTP [CHECK arXiv:2612.10319].
-  - *Classification pitfalls:* servers answering an unsupported group with a ServerHello [CHECK whether reported before; possibly arXiv:2612.05462 on how scanners report ML-KEM].
-- **Hosting concentration and security.** Defaults of large providers drive adoption of HTTPS, HSTS, TLS 1.3 and DNSSEC [CHECK: add 2–3 citations]. [17] finds the same for PQ in the UK. Our result extends this to an ecosystem dominated by domestic hosting, and quantifies a counterfactual.
+  - *Mail:* delivery paths [16], and inbound SMTP, where 8.93% of TLS 1.3 endpoints chose the hybrid under a hybrid-first offer [18].
+  - *Classification pitfalls:* a lab ground-truth study of common TLS scanners found no false positives on ML-KEM support [19]. The pitfall in §4.6 affects custom probes that classify by message type, not those tools.
+- **Hosting concentration and security.** Large providers' defaults decide adoption of earlier protocols:
+  - Cloudflare alone brought TLS 1.3 deployment to sizable numbers [20];
+  - DNSSEC deployment is largely determined by whether hosting providers and registrars support it [21];
+  - [17] finds the same for PQ in the UK.
+  
+  Our result extends this to an ecosystem dominated by domestic hosting, and quantifies a counterfactual.
 - **National-standard ecosystems.** Some countries build their own PQC: China (SM2 + lattice hybrids), Ukraine (DSTU 8961 "Skelya") and Russia (domestic PQ signatures) [CHECK; see `paper/theme3_groundwork.md`]. Uzbekistan mandates national algorithms (O'z DSt 1092) but has no PQC programme of its own. E-government PKI migration studies exist for Estonia (Vakarjuk et al. 2024), India and Türkiye [CHECK]. Section 7 returns to this.
 
 ## 3. Method
@@ -179,7 +184,7 @@ We probed 772 Uzbek (.uz) domains with a purpose-built TLS 1.3 client that offer
 - **Non-response** (`results/analysis/mail_nonresponse.csv`): 161 domains (24.6%) got no usable answer (unreachable, refused, no STARTTLS or unresolvable MX). Non-response is concentrated in self-hosted mail (37%) and is near zero at global providers. Answered domains therefore over-represent global providers, which supply most PQ mail.
   - Re-weighting by provider type gives **15.9%** of all domains with MX.
   - Extreme bounds are 14.5% and 39.1%.
-- **UK comparison:** the UK study reports 6.4% of SMTP services [17]. Uzbek mail is ahead of that figure, largely through Google-hosted mail, while the Uzbek web is behind the UK's.
+- **UK and global comparison:** the UK study reports 6.4% of SMTP services [17], and a global inbound-SMTP study 8.93% of TLS 1.3 endpoints [18]. Uzbek mail is ahead of both, largely through Google-hosted mail, while the Uzbek web is behind the UK's.
 
 ### 4.6 Measurement pitfalls
 
@@ -242,13 +247,13 @@ Figures from `src/analysis/figures.py` (PNG + SVG in `results/figures/`):
 1. NIST. *FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard.* August 2024. https://doi.org/10.6028/NIST.FIPS.203
 2. K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. *Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3.* RFC 10024, Proposed Standard, August 2026.
 3. D. Stebila, S. Fluhrer, S. Gueron. *Hybrid Key Exchange in TLS 1.3.* RFC 9954, Informational, July 2026.
-4. Google Security Blog. *A new path for Kyber on the web.* 13 September 2024. [CHECK: Chrome 131 confirmed only via search summary and Cloudflare docs]
+4. D. Adrian, D. Benjamin, B. Beck, D. O'Brien. *A new path for Kyber on the web.* Google Security Blog, 13 September 2024 (ML-KEM replaces Kyber 0x6399 in Chrome 131).
 5. Mozilla Bugzilla, bug 1919097: X25519 + ML-KEM-768 enabled by default on desktop (fixed in Firefox 132).
 6. S. Ahmad, Y. Jamal, A. Krivit. *Automatic Key Exchange: faster, post-quantum secure origin handshakes for 45 billion daily connections (and counting).* Cloudflare Blog, 8 September 2026.
 7. N. Wickramasinghe, F. Li, S. Jha, A. Shaghaghi. *Mind the Gap: Policy vs Reality in Post-Quantum TLS Deployment.* ACM IMC 2026. arXiv:2607.29005.
 8. V. M. Dubey, G. Varshney. *Measurement Study of Post-Quantum Readiness of Internet: 2026.* arXiv:2606.16473.
 9. Chrome Security. *Cultivating a robust and efficient quantum-safe HTTPS.* February 2026.
-10. Cloudflare Blog. *Bootstrapping Merkle Tree Certificates.* October 2025. [CHECK exact title and authors]
+10. L. Valenta, V. Gonçalves, B. Westerbaan. *Keeping the Internet fast and secure: introducing Merkle Tree Certificates.* Cloudflare Blog, 28 October 2025.
 11. V. Le Pochat et al. *Tranco: A Research-Oriented Top Sites Ranking Hardened Against Manipulation.* NDSS 2019.
 12. Team Cymru. *IP to ASN Mapping Service.* https://team-cymru.com/ip-asn-mapping
 13. E. B. Wilson. *Probable Inference, the Law of Succession, and Statistical Inference.* JASA 22(158), 1927.
@@ -256,13 +261,17 @@ Figures from `src/analysis/figures.py` (PNG + SVG in `results/figures/`):
 15. OpenSSL. *OpenSSL 3.5 Series Release Notes* (X25519MLKEM768 offered and preferred by default).
 16. J. Park, S. Park, K. Nam, D. Kim. *They Will See Johnny's Message: A Measurement Study of Post-Quantum Cryptography Across Email Delivery Paths.* arXiv:2610.36145.
 17. K. Loizou, E. Ghadafi. *Measuring Post-Quantum TLS Deployment Across UK Internet Sectors.* arXiv:2608.02147, 2026.
+18. M. S. Arifin, T. Chung. *Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP.* arXiv:2612.10319, December 2026. [abstract read; full text not yet]
+19. G. Feretzakis, A. Papaspyridis. *A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange.* arXiv:2612.05462, December 2026. [abstract read; full text not yet]
+20. R. Holz et al. *Tracking the deployment of TLS 1.3 on the Web: A story of experimentation and centralization.* ACM SIGCOMM Computer Communication Review, 2020. Preprint: arXiv:1907.12762. [CHECK final author list]
+21. T. Chung et al. *A Longitudinal, End-to-End View of the DNSSEC Ecosystem.* USENIX Security 2017.
 
 ## Open items before submission
 
 - [x] Mail-server results (mobile network, 2026-12-15).
 - [x] Explain the mixed Cloudflare IP (per-zone TLS 1.3 setting).
 - [x] Manual check of university labels (52 overrides, 2026-12-16).
-- [ ] Remaining [CHECK] citations: hosting-concentration references, Uzbek regulator documents, national-standard ecosystems, e-government PKI studies, inbound-SMTP and scanner-ground-truth preprints, refs 4 and 10.
+- [ ] Remaining [CHECK] citations: Uzbek regulator documents and the state information-security body, national-standard ecosystems, e-government PKI studies, ref 20 author list. Read full texts of [18] and [19].
 - [ ] At least one more scan for stability (scan_v2 web from home and mail from mobile, ~2027-01-12).
 - [ ] Decide on provider notification before publication (rule: no naming before notification).
 - [ ] Ethics/IRB statement and an opt-out contact.
